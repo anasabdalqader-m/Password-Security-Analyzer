@@ -10,7 +10,7 @@ export const DB_CONFIG = Object.freeze({
     .searchParams.get("test") === "true"
         ? "PasswordWallDB_Test"
         : "PasswordWallDB",
-        
+
     version: 1,
 
     stores: Object.freeze({
@@ -532,4 +532,3 @@ export async function getDatabaseInfo() {
     });
 
 }
-
