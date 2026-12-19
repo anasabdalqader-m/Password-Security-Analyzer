@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Password Wall - Generator Tests</title>
+
+    <style>
+
+        body {
+            background: #0b1120;
+            color: #f1f5f9;
+            font-family: monospace;
+            padding: 24px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #f63b3b;
+        }
+
+        h2 {
+            color: #94a3b8;
+        }
+
+        pre {
+            background: #111b2e;
+            border: 1px solid #492626;
+            border-radius: 12px;
+            padding: 20px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Password Wall</h1>
+
+    <h2>Offline Generator Tests</h2>
+
+    <pre id="output">Running tests...</pre>
+
+    <script type="module">
+
+        const output =
+            document.getElementById("output");
+
+        try {
+
+            const {
+                generatePassword,
+                secureRandomIndex
+
+            } = await import(
+                "../js/core/generator.js"
+            );
+
+            const results = [];
+
+            let passed = 0;
+
+            let failed = 0;
+
+            function test(name, callback) {
+
+                try {
+
+                    if (!callback()) {
+
+                        throw new Error(
+                            "Unexpected result"
+                        );
+
+                    }
+
+                    passed++;
+
+                    results.push(
+                        "PASS | " + name
+                    );
+
+                } catch (error) {
+
+                    failed++;
+
+                    results.push(
+                        "FAIL | " + name
+                        + " | " + error.message
+                    );
+
+                }
+
+            }
+
+
+            /* Error Validation */
+
+            function throwsError(callback) {
+
+                try {
+
+                    callback();
+
+                    return false;
+
+                } catch {
+
+                    return true;
+
+                }
+
+            }
+
+
+            /* Basic Generation Tests */
+
+            test("Default Password", () =>
+                generatePassword().length === 16
+            );
+
+            test("Minimum Length", () =>
+                generatePassword({
+                    length: 8
+                }).length === 8
+            );
+
+            test("Maximum Length", () =>
+                generatePassword({
+                    length: 24
+                }).length === 24
+            );
+
+            test("Numbers Only", () =>
+                /^[0-9]{16}$/.test(
+                    generatePassword({
+                        uppercase: false,
+                        lowercase: false,
+                        numbers: true,
+                        symbols: false
+                    })
+                )
+            );
+
+            test("Uppercase Only", () =>
+                /^[A-Z]{16}$/.test(
+                    generatePassword({
+                        uppercase: true,
+                        lowercase: false,
+                        numbers: false,
+                        symbols: false
+                    })
+                )
+            );
+
+            test("Lowercase Only", () =>
+                /^[a-z]{16}$/.test(
+                    generatePassword({
+                        uppercase: false,
+                        lowercase: true,
+                        numbers: false,
+                        symbols: false
+                    })
+                )
+            );
+
+            test("Symbols Only", () =>
+                /^[^a-zA-Z0-9\s]{16}$/.test(
+                    generatePassword({
+                        uppercase: false,
+                        lowercase: false,
+                        numbers: false,
+                        symbols: true
+                    })
+                )
+            );
+
+
+            /* Maximum Security Tests */
+
+            test("Maximum Security Score", () => {
+
+                const result = generatePassword({
+                    length: 24,
+                    mode: "maximum",
+                    returnDetails: true
+                });
+
+                return result.score === 100;
+
+            });
+
+            test("Maximum Security Checks", () => {
+
+                const result = generatePassword({
+                    length: 20,
+                    mode: "maximum",
+                    returnDetails: true
+                });
+
+                return Object.values(
+                    result.checks
+                ).length === 8
+
+                && Object.values(
+                    result.checks
+                ).every(Boolean);
+
+            });
+
+
+            /* Input Validation Tests */
+
+            test("Reject Short Password", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: 7
+                    })
+                )
+            );
+
+            test("Reject Long Password", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: 25
+                    })
+                )
+            );
+
+            test("Reject Invalid Mode", () =>
+                throwsError(() =>
+                    generatePassword({
+                        mode: "invalid"
+                    })
+                )
+            );
+
+            test("Reject Decimal Length", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: 16.5
+                    })
+                )
+            );
+
+            test("Reject String Length", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: "16"
+                    })
+                )
+            );
+
+            test("Reject Disabled Character Groups", () =>
+                throwsError(() =>
+                    generatePassword({
+                        uppercase: false,
+                        lowercase: false,
+                        numbers: false,
+                        symbols: false
+                    })
+                )
+            );
+
+            test("Reject Invalid Boolean", () =>
+                throwsError(() =>
+                    generatePassword({
+                        uppercase: "true"
+                    })
+                )
+            );
+
+            test("Reject Short Maximum Mode", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: 19,
+                        mode: "maximum"
+                    })
+                )
+            );
+
+            test("Reject Disabled Maximum Symbols", () =>
+                throwsError(() =>
+                    generatePassword({
+                        length: 24,
+                        mode: "maximum",
+                        symbols: false
+                    })
+                )
+            );
+
+
+            /* Secure Random Tests */
+
+            test("Secure Random Index Range", () => {
+
+                for (let i = 0; i < 1000; i++) {
+
+                    const value =
+                        secureRandomIndex(94);
+
+                    if (value < 0 || value >= 94) {
+
+                        return false;
+
+                    }
+
+                }
+
+                return true;
+
+            });
+
+            test("Reject Invalid Random Limit", () =>
+                throwsError(() =>
+                    secureRandomIndex(0)
+                )
+            );
+
+
+            /* Stress Test */
+
+            const startTime =
+                performance.now();
+
+            let uniqueCount = 0;
+
+            test("1000 Maximum Security Passwords", () => {
+
+                const passwords = new Set();
+
+                let valid = true;
+
+                for (let i = 0; i < 1000; i++) {
+
+                    const length =
+                        20 + (i % 5);
+
+                    const result =
+                        generatePassword({
+                            length,
+                            mode: "maximum",
+                            returnDetails: true
+                        });
+
+                    if (
+                        result.length !== length
+                        || result.score !== 100
+                        || !Object.values(
+                            result.checks
+                        ).every(Boolean)
+                    ) {
+
+                        valid = false;
+
+                    }
+
+                    passwords.add(result.password);
+
+                }
+
+                uniqueCount = passwords.size;
+
+                return valid
+                    && uniqueCount === 1000;
+
+            });
+
+            const duration =
+                performance.now() - startTime;
+
+
+            /* Final Report */
+
+            results.push("");
+
+            results.push(
+                "=================================="
+            );
+
+            results.push(
+                "Total Tests: " + (passed + failed)
+            );
+
+            results.push(
+                "Passed: " + passed
+            );
+
+            results.push(
+                "Failed: " + failed
+            );
+
+            results.push(
+                "Unique Stress Test Passwords: "
+                + uniqueCount
+            );
+
+            results.push(
+                "Stress Test Duration: "
+                + duration.toFixed(2)
+                + " ms"
+            );
+
+            results.push(
+                "Success Rate: "
+                + (
+                    passed / (passed + failed) * 100
+                ).toFixed(2)
+                + "%"
+            );
+
+            results.push(
+                "=================================="
+            );
+
+            results.push("");
+
+            results.push(
+                failed === 0
+                    ? "ALL TESTS PASSED"
+                    : "TESTS REQUIRE REVIEW"
+            );
+
+            output.textContent =
+                results.join("\n");
+
+            output.style.color =
+                failed === 0
+                    ? "#22c55e"
+                    : "#ef4444";
+
+        } catch (error) {
+
+            output.textContent =
+                "TEST ENGINE ERROR\n\n"
+                + error.message;
+
+            output.style.color = "#ef4444";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

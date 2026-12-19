@@ -1,0 +1,49 @@
+# Password Wall - Git Ignore
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Development scripts
+fix_*.py
+upgrade_*.py
+*.before-indent-fix
+
+# Development snapshots
+stage-*.txt
+vault-integration.txt
+development-archive/
+backup-*/
+offline-test-*/
+
+# Sensitive data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.db
+*.sqlite
+*.sqlite3
+*.pwb
+certificates/
+data/
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.log

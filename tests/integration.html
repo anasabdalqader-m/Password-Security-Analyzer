@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="referrer"
+          content="no-referrer">
+
+    <meta name="theme-color"
+          content="#0b1120">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="
+            default-src 'none';
+            script-src 'self';
+            style-src 'self';
+            img-src 'self';
+            connect-src 'self';
+            object-src 'none';
+            base-uri 'none';
+            form-action 'none';
+            worker-src 'none';
+          ">
+
+    <title>Password Wall - Integration Testing</title>
+
+    <link rel="stylesheet"
+          href="./integration.css">
+
+    <link rel="icon"
+          href="../icons/icon-192.png"
+          type="image/png">
+
+</head>
+
+<body>
+
+    <main class="test-container">
+
+        <!-- Application Header -->
+
+        <header class="test-header">
+
+            <div class="brand-label">
+                PASSWORD WALL
+            </div>
+
+            <h1>Integration Testing Center</h1>
+
+            <p class="subtitle">
+                Offline Edition - Stage 1.0.0
+            </p>
+
+            <span class="version-label">
+                Release Candidate 1.0.0
+            </span>
+
+        </header>
+
+
+        <!-- Safety Notice -->
+
+        <section class="notice-card">
+
+            <h2>Test Environment</h2>
+
+            <p>
+                This testing center is designed to use
+                isolated test data and fictional accounts.
+            </p>
+
+            <p>
+                Never enter real passwords or personal
+                account information.
+            </p>
+
+            <p>
+                Close other Password Wall test pages
+                before starting automated integration tests.
+            </p>
+
+            <p>
+                Manual tests must be performed only
+                on the isolated application at port 8005.
+            </p>
+
+            <div id="environmentStatus"
+                 class="environment-status"
+                 role="status">
+
+                Waiting for environment verification.
+
+            </div>
+
+        </section>
+
+
+        <!-- Test Statistics -->
+
+        <section class="statistics-grid"
+                 aria-label="Test statistics">
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Total Tests
+                </span>
+
+                <strong id="totalTests"
+                        class="stat-value">
+
+                    0
+
+                </strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Passed
+                </span>
+
+                <strong id="passedTests"
+                        class="stat-value success">
+
+                    0
+
+                </strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Failed
+                </span>
+
+                <strong id="failedTests"
+                        class="stat-value danger">
+
+                    0
+
+                </strong>
+
+            </article>
+
+            <article class="stat-card">
+
+                <span class="stat-label">
+                    Pending
+                </span>
+
+                <strong id="pendingTests"
+                        class="stat-value warning">
+
+                    0
+
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- Execution Progress -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>Execution Progress</h2>
+
+                <strong id="progressPercentage">
+                    0%
+                </strong>
+
+            </div>
+
+            <progress id="progress"
+                      value="0"
+                      max="80"
+                      aria-label="Integration test progress">
+            </progress>
+
+            <div id="summary"
+                 class="test-summary"
+                 role="status"
+                 aria-live="polite">
+
+                Waiting to start.
+
+            </div>
+
+            <div id="duration"
+                 class="test-duration">
+
+                Total duration: 0 ms
+
+            </div>
+
+        </section>
+
+
+        <!-- Execution Methods -->
+
+        <section class="panel">
+
+            <h2>Execution Methods</h2>
+
+            <div class="verification-row">
+
+                <span>Automated Tests</span>
+
+                <strong id="automatedTestCount">
+                    0 / 68
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Manual Tests</span>
+
+                <strong id="manualTestCount">
+                    0 / 12
+                </strong>
+
+            </div>
+
+            <p class="control-message">
+
+                Automated tests validate internal modules.
+                Manual tests validate real application
+                behavior, privacy and offline functionality.
+
+            </p>
+
+        </section>
+
+
+        <!-- Test Categories -->
+
+        <section class="panel">
+
+            <h2>Test Categories</h2>
+
+            <div id="testCategories"
+                 class="category-list">
+
+                <div class="category-row"
+                     data-category="environment">
+
+                    <span>Environment</span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="category-row"
+                     data-category="password">
+
+                    <span>
+                        Password Analyzer &amp; Generator
+                    </span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="category-row"
+                     data-category="authentication">
+
+                    <span>
+                        Authentication &amp; Encryption
+                    </span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="category-row"
+                     data-category="vault">
+
+                    <span>Database &amp; Vault</span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="category-row"
+                     data-category="session">
+
+                    <span>Session &amp; Privacy</span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="category-row"
+                     data-category="offline">
+
+                    <span>Offline Cache</span>
+
+                    <span class="category-status">
+                        Pending
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Test Controls -->
+
+        <section class="panel">
+
+            <h2>Test Controls</h2>
+
+            <div class="button-group">
+
+                <button id="runTests"
+                        class="button primary-button"
+                        type="button"
+                        disabled>
+
+                    Run Integration Tests
+
+                </button>
+
+                <button id="resetTests"
+                        class="button secondary-button"
+                        type="button"
+                        disabled>
+
+                    Reset Results
+
+                </button>
+
+                <button id="copyReport"
+                        class="button secondary-button"
+                        type="button"
+                        disabled>
+
+                    Copy Test Report
+
+                </button>
+
+            </div>
+
+            <p id="controlMessage"
+               class="control-message"
+               role="status">
+
+                Test engine is not initialized.
+
+            </p>
+
+        </section>
+
+
+        <!-- Automated Test Results -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <h2>Detailed Results</h2>
+
+                <span id="resultCount">
+                    0 results
+                </span>
+
+            </div>
+
+            <div id="results"
+                 class="results-list"
+                 role="log"
+                 aria-live="polite">
+
+                <p class="empty-results">
+
+                    Test results will appear here
+                    after execution.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Manual Testing Instructions -->
+
+        <section class="panel">
+
+            <h2>Manual Testing Environment</h2>
+
+            <p class="control-message">
+
+                Complete all 68 automated tests
+                before starting manual verification.
+
+            </p>
+
+            <p class="control-message">
+
+                Open the isolated application in
+                a separate browser tab. Keep this
+                testing center open.
+
+            </p>
+
+            <p class="control-message">
+
+                Use fictional accounts and passwords only.
+                Record PASS only after observing the
+                expected behavior.
+
+            </p>
+
+            <p class="control-message">
+
+                Do not reload this testing center during
+                manual testing. Results are held in memory
+                and will be lost after reloading.
+
+            </p>
+
+            <div class="button-group">
+
+                <button id="openTestApplication"
+                        class="button secondary-button"
+                        type="button"
+                        disabled>
+
+                    Open Isolated Application
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Manual Integration Tests -->
+
+        <section id="manualTestsContainer"
+                 class="panel"
+                 aria-label="Manual integration tests">
+
+            <h2>Manual Integration Tests</h2>
+
+            <p class="control-message">
+
+                Waiting for manual test engine
+                initialization.
+
+            </p>
+
+        </section>
+
+
+        <!-- Manual Data Cleanup -->
+
+        <section class="panel">
+
+            <h2>Manual Test Cleanup</h2>
+
+            <p class="control-message">
+
+                Manual testing may create a fictional
+                vault and encrypted test accounts.
+
+            </p>
+
+            <p class="control-message">
+
+                Finish the manual tests, restart the
+                isolated server if necessary and close
+                the isolated application tab before
+                verifying cleanup.
+
+            </p>
+
+            <p class="control-message">
+
+                Never delete data from the main
+                Password Wall application.
+
+            </p>
+
+            <div class="button-group">
+
+                <button id="verifyManualCleanup"
+                        class="button secondary-button"
+                        type="button"
+                        disabled>
+
+                    Verify Manual Cleanup
+
+                </button>
+
+            </div>
+
+            <p id="manualCleanupMessage"
+               class="control-message"
+               role="status">
+
+                Manual cleanup verification pending.
+
+            </p>
+
+        </section>
+
+
+        <!-- Final Verification -->
+
+        <section class="panel">
+
+            <h2>Final Verification</h2>
+
+            <div class="verification-row">
+
+                <span>Test Database Isolation</span>
+
+                <strong id="databaseIsolation">
+                    Pending
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Automated Test Data Cleanup</span>
+
+                <strong id="cleanupStatus">
+                    Pending
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Manual Test Data Cleanup</span>
+
+                <strong id="manualCleanupStatus">
+                    Pending
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Offline Cache Verification</span>
+
+                <strong id="cacheVerification">
+                    Pending
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Manual Test Verification</span>
+
+                <strong id="manualVerificationStatus">
+                    Pending
+                </strong>
+
+            </div>
+
+            <div class="verification-row">
+
+                <span>Integration Result</span>
+
+                <strong id="finalStatus">
+                    Not Started
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer class="test-footer">
+
+            <p>
+                Password Wall - Offline Edition
+            </p>
+
+            <p>
+                Integration Testing | Stage 1.0.0
+            </p>
+
+            <p>
+                Educational cybersecurity project.
+            </p>
+
+            <a href="../index.html"
+               class="back-link">
+
+                Back to Password Wall
+
+            </a>
+
+        </footer>
+
+    </main>
+
+    <script type="module"
+            src="./integration.js">
+    </script>
+
+</body>
+
+</html>

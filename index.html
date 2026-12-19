@@ -1,0 +1,1196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#0b1120">
+
+    <meta name="description"
+          content="Password Wall - Local Password Security Suite">
+
+    <meta name="referrer"
+          content="no-referrer">
+
+
+    <!-- Security Policy -->
+
+    <meta http-equiv="Content-Security-Policy"
+          content="
+          default-src 'self';
+          script-src 'self';
+          style-src 'self';
+          img-src 'self';
+          manifest-src 'self';
+          worker-src 'self';
+          connect-src 'none';
+          object-src 'none';
+          base-uri 'none';
+          form-action 'none';
+          ">
+
+
+    <!-- Application Title -->
+
+    <title>Password Wall - Offline Edition</title>
+
+
+    <!-- Stylesheet -->
+
+    <link rel="stylesheet"
+          href="./css/style.css">
+
+
+    <!-- PWA Manifest -->
+
+    <link rel="manifest"
+          href="./manifest.json">
+
+
+    <!-- Application Icon -->
+
+    <link rel="icon"
+          type="image/png"
+          href="./icons/icon-192.png">
+
+
+    <!-- Apple Touch Icon -->
+
+    <link rel="apple-touch-icon"
+          href="./icons/apple-touch-icon.png">
+
+
+    <!-- iOS Configuration -->
+
+    <meta name="mobile-web-app-capable"
+        content="yes">
+
+    <meta name="apple-mobile-web-app-capable"
+        content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+        content="black">
+
+    <meta name="apple-mobile-web-app-title"
+        content="Password Wall">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         Application Container
+    ====================================== -->
+
+    <div class="app-container">
+
+
+        <!-- =================================
+             Header
+        ================================== -->
+
+        <header class="app-header">
+
+            <div class="brand">
+
+                <svg class="brand-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     aria-hidden="true">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+                <h1>Password Wall</h1>
+
+            </div>
+
+            <p class="app-description">
+
+                Offline Password Security Suite
+
+            </p>
+
+            <div class="privacy-status">
+
+                <span class="status-dot"></span>
+
+                <span id="privacyStatus">
+
+                    Local Processing
+
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             Main Content
+        ================================== -->
+
+        <main class="app-main">
+
+
+            <!-- =============================
+                 Password Tool Screen
+            ============================== -->
+
+            <section id="toolScreen"
+                     class="screen active-screen"
+                     aria-label="Password Tool">
+
+                <div class="tool-layout">
+
+
+                    <!-- =====================
+                         Password Input Card
+                    ====================== -->
+
+                    <article class="card tool-card">
+
+                        <div class="card-header">
+
+                            <h2>Password Tool</h2>
+
+                            <span class="local-label">
+
+                                Local Engine
+
+                            </span>
+
+                        </div>
+
+                        <p class="card-description">
+
+                            Analyze or generate a password
+                            directly on your device.
+
+                        </p>
+
+
+                        <!-- Password Input -->
+
+                        <label for="password">
+
+                            Password
+
+                        </label>
+
+                        <div class="password-input-group">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter or generate a password"
+                                maxlength="2048"
+                                autocomplete="off"
+                                autocorrect="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                                aria-describedby="passwordHint">
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="icon-button"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                                title="Show password">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     aria-hidden="true">
+
+                                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+
+                                    <circle cx="12"
+                                            cy="12"
+                                            r="3"/>
+
+                                </svg>
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="copyPassword"
+                                class="icon-button"
+                                aria-label="Copy password"
+                                title="Copy password"
+                                disabled>
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="2"
+                                     aria-hidden="true">
+
+                                    <rect x="8"
+                                          y="8"
+                                          width="12"
+                                          height="12"
+                                          rx="2"/>
+
+                                    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                        <p id="passwordHint"
+                           class="field-hint">
+
+                            Maximum analysis length:
+                            1024 Unicode characters.
+
+                        </p>
+
+
+                        <!-- Main Actions -->
+
+                        <div class="action-buttons">
+
+                            <button
+                                type="button"
+                                id="analyzeBtn"
+                                class="button secondary-button">
+
+                                Analyze
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="generateBtn"
+                                class="button primary-button">
+
+                                Generate
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Status Messages -->
+
+                        <p id="errorMessage"
+                           class="message error-message"
+                           role="alert"
+                           hidden>
+                        </p>
+
+                        <p id="generatorMessage"
+                           class="message success-message"
+                           role="status"
+                           hidden>
+                        </p>
+
+
+                        <hr class="card-divider">
+
+
+                        <!-- =================
+                             Generation Mode
+                        ================== -->
+
+                        <div class="generation-settings">
+
+                            <h3>Generation Mode</h3>
+
+                            <div class="mode-selector">
+
+                                <button
+                                    type="button"
+                                    id="maximumMode"
+                                    class="mode-button active-mode"
+                                    aria-pressed="true">
+
+                                    Maximum Security
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="customMode"
+                                    class="mode-button"
+                                    aria-pressed="false">
+
+                                    Custom Mode
+
+                                </button>
+
+                            </div>
+
+                            <p id="modeDescription"
+                               class="field-hint">
+
+                                Generate passwords that achieve
+                                the maximum analyzer score.
+
+                            </p>
+
+
+                            <!-- Password Length -->
+
+                            <div class="length-header">
+
+                                <label for="passwordLength">
+
+                                    Password Length
+
+                                </label>
+
+                                <output
+                                    id="lengthValue"
+                                    for="passwordLength">
+
+                                    24
+
+                                </output>
+
+                            </div>
+
+                            <input
+                                type="range"
+                                id="passwordLength"
+                                class="length-slider"
+                                min="20"
+                                max="24"
+                                step="1"
+                                value="24">
+
+                            <div class="range-labels">
+
+                                <span id="minimumLengthLabel">
+
+                                    20
+
+                                </span>
+
+                                <span id="middleLengthLabel">
+
+                                    22
+
+                                </span>
+
+                                <span id="maximumLengthLabel">
+
+                                    24
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Maximum Mode Note -->
+
+                            <div id="maximumModeNote"
+                                 class="security-note">
+
+                                <span>
+
+                                    All character types enabled.
+
+                                </span>
+
+                                <span>
+
+                                    Target score: 100/100.
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Custom Character Options -->
+
+                            <fieldset
+                                id="characterOptions"
+                                class="character-options"
+                                hidden
+                                disabled>
+
+                                <legend>
+
+                                    Character Types
+
+                                </legend>
+
+                                <label class="checkbox-option">
+
+                                    <input
+                                        type="checkbox"
+                                        id="includeUppercase"
+                                        checked>
+
+                                    <span>Uppercase (A-Z)</span>
+
+                                </label>
+
+                                <label class="checkbox-option">
+
+                                    <input
+                                        type="checkbox"
+                                        id="includeLowercase"
+                                        checked>
+
+                                    <span>Lowercase (a-z)</span>
+
+                                </label>
+
+                                <label class="checkbox-option">
+
+                                    <input
+                                        type="checkbox"
+                                        id="includeNumbers"
+                                        checked>
+
+                                    <span>Numbers (0-9)</span>
+
+                                </label>
+
+                                <label class="checkbox-option">
+
+                                    <input
+                                        type="checkbox"
+                                        id="includeSymbols"
+                                        checked>
+
+                                    <span>Symbols (!@#)</span>
+
+                                </label>
+
+                            </fieldset>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- =====================
+                         Analysis Results
+                    ====================== -->
+
+                    <article id="resultsSection"
+                             class="card results-card"
+                             hidden>
+
+                        <div class="card-header">
+
+                            <h2>Security Analysis</h2>
+
+                            <span id="resultSource"
+                                  class="result-source">
+
+                                Analysis
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- Circular Score -->
+
+                        <div class="score-container">
+
+                            <div class="score-circle">
+
+                                <svg
+                                    viewBox="0 0 140 140"
+                                    class="score-svg"
+                                    aria-hidden="true">
+
+                                    <circle
+                                        class="score-track"
+                                        cx="70"
+                                        cy="70"
+                                        r="60">
+
+                                    </circle>
+
+                                    <circle
+                                        id="scoreRing"
+                                        class="score-ring"
+                                        cx="70"
+                                        cy="70"
+                                        r="60"
+                                        pathLength="100"
+                                        stroke-dasharray="100"
+                                        stroke-dashoffset="100">
+
+                                    </circle>
+
+                                </svg>
+
+                                <div class="score-content">
+
+                                    <span id="score">
+
+                                        0
+
+                                    </span>
+
+                                    <span class="score-total">
+
+                                        / 100
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                            <h3 id="strength"
+                                aria-live="polite">
+
+                                Not Analyzed
+
+                            </h3>
+
+                        </div>
+
+
+                        <!-- Analysis Metrics -->
+
+                        <div class="metrics-grid">
+
+                            <div class="metric-card">
+
+                                <span class="metric-label">
+
+                                    Length
+
+                                </span>
+
+                                <strong id="length">
+
+                                    0
+
+                                </strong>
+
+                                <span class="metric-unit">
+
+                                    Characters
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-card">
+
+                                <span class="metric-label">
+
+                                    Est. Entropy
+
+                                </span>
+
+                                <strong id="entropy">
+
+                                    0
+
+                                </strong>
+
+                                <span class="metric-unit">
+
+                                    Bits
+
+                                </span>
+
+                            </div>
+
+                            <div class="metric-card">
+
+                                <span class="metric-label">
+
+                                    Checks
+
+                                </span>
+
+                                <strong id="passedChecks">
+
+                                    0/8
+
+                                </strong>
+
+                                <span class="metric-unit">
+
+                                    Passed
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Security Checks -->
+
+                        <div class="checks-section">
+
+                            <h3>Security Checks</h3>
+
+                            <ul id="checksList"
+                                class="checks-list">
+
+                                <li id="check-length"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Minimum Length
+
+                                </li>
+
+                                <li id="check-uppercase"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Uppercase Letters
+
+                                </li>
+
+                                <li id="check-lowercase"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Lowercase Letters
+
+                                </li>
+
+                                <li id="check-digit"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Numbers
+
+                                </li>
+
+                                <li id="check-special"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Special Characters
+
+                                </li>
+
+                                <li id="check-not_common"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    Not Common
+
+                                </li>
+
+                                <li id="check-no_sequence"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    No Sequences
+
+                                </li>
+
+                                <li id="check-no_repetition"
+                                    class="security-check">
+
+                                    <span class="check-icon">○</span>
+
+                                    No Repetition
+
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <!-- Recommendations -->
+
+                        <details id="recommendations"
+                                 class="recommendations"
+                                 hidden>
+
+                            <summary>
+
+                                Security Recommendations
+
+                            </summary>
+
+                            <ul id="suggestionsList"></ul>
+
+                        </details>
+
+
+                        <!-- Save to Vault -->
+
+                        <button
+                            type="button"
+                            id="saveToVault"
+                            class="button vault-button"
+                            disabled>
+
+                            Save to Vault
+
+                        </button>
+
+                        <p class="field-hint">
+
+                            Save passwords in your local encrypted vault.
+
+                        </p>
+
+                        <p class="analysis-disclaimer">
+
+                            Security scores and entropy values
+                            are estimates, not guarantees.
+
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- =============================
+                 Password Vault Screen
+            ============================== -->
+
+            <section id="vaultScreen"
+                     class="screen"
+                     aria-label="Password Vault"
+                     hidden>
+
+                <article class="card vault-card">
+
+                    <div class="card-header">
+
+                        <h2>Password Vault</h2>
+
+                        <span class="development-label">
+
+                            In Development
+
+                        </span>
+
+                    </div>
+
+                    <div class="empty-state">
+
+                        <svg
+                            class="empty-state-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true">
+
+                            <rect x="4"
+                                  y="10"
+                                  width="16"
+                                  height="12"
+                                  rx="2"/>
+
+                            <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                            <circle cx="12"
+                                    cy="16"
+                                    r="1"/>
+
+                        </svg>
+
+                        <h3>Encrypted Password Vault</h3>
+
+                        <p>
+
+                            Store passwords, account names
+                            and personal notes locally
+                            once encryption is implemented.
+
+                        </p>
+
+                        <button
+                            type="button"
+                            id="createVaultBtn"
+                            class="button primary-button"
+                            disabled>
+
+                            Create Vault
+
+                        </button>
+
+                    </div>
+
+                    <div class="vault-features">
+
+                        <h3>Planned Features</h3>
+
+                        <ul>
+
+                            <li>AES-256-GCM Encryption</li>
+
+                            <li>Master Password Protection</li>
+
+                            <li>Local Password Storage</li>
+
+                            <li>Account Names and Notes</li>
+
+                            <li>Search and Categories</li>
+
+                            <li>Encrypted Backup</li>
+
+                            <li>Automatic Vault Lock</li>
+
+                        </ul>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- =============================
+                 Settings Screen
+            ============================== -->
+
+            <section id="settingsScreen"
+                     class="screen"
+                     aria-label="Settings"
+                     hidden>
+
+                <article class="card settings-card">
+
+                    <h2>Settings</h2>
+
+                    <div class="settings-group">
+
+                        <h3>Application Information</h3>
+
+                        <div class="setting-row">
+
+                            <span>Application</span>
+
+                            <strong>Password Wall</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Edition</span>
+
+                            <strong>Offline</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Version</span>
+
+                            <strong>1.0.0</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Processing</span>
+
+                            <strong>Local Device</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>PWA Installation</span>
+
+                            <strong id="installationStatus">
+
+                                Pending
+
+                            </strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Encrypted Storage</span>
+
+                            <strong id="storageStatus">
+
+                                Not Initialized
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="settings-group">
+
+                        <h3>Privacy and Security</h3>
+
+                        <div class="setting-row">
+
+                            <span>Cloud Synchronization</span>
+
+                            <strong>Not Used</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>External Analytics</span>
+
+                            <strong>Not Used</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Password Storage</span>
+
+                            <strong>Local Encrypted Storage</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Duplicate Protection</span>
+
+                            <strong id="historyStatus">
+                                Checking...
+                            </strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>Registered Passwords</span>
+
+                            <strong id="historyCount">--</strong>
+
+                        </div>
+
+                        <div class="setting-row">
+
+                            <span>History Algorithm</span>
+
+                            <strong>HMAC-SHA256</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="settings-group">
+
+                        <h3>Data Management</h3>
+
+                        <button
+                            type="button"
+                            id="exportBackup"
+                            class="button secondary-button"
+                            disabled>
+
+                            Export Encrypted Backup
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="importBackup"
+                            class="button secondary-button"
+                            disabled>
+
+                            Import Encrypted Backup
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="lockVault"
+                            class="button secondary-button"
+                            disabled>
+
+                            Lock Vault
+
+                        </button>
+
+                    </div>
+
+                    <div class="settings-group">
+
+                        <h3>About Password Wall</h3>
+
+                        <p>
+
+                            An educational cybersecurity
+                            portfolio project focused on
+                            password analysis, secure generation,
+                            privacy and offline-first architecture.
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+
+        <!-- =================================
+             Bottom Navigation
+        ================================== -->
+
+        <nav class="bottom-navigation"
+             aria-label="Main Navigation">
+
+            <button
+                type="button"
+                id="navTool"
+                class="nav-button active-nav"
+                data-screen="tool"
+                aria-current="page"
+                aria-controls="toolScreen">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+
+                    <path d="m9 12 2 2 4-4"/>
+
+                </svg>
+
+                <span>Tool</span>
+
+            </button>
+
+            <button
+                type="button"
+                id="navVault"
+                class="nav-button"
+                data-screen="vault"
+                aria-controls="vaultScreen">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+
+                    <rect x="4"
+                          y="10"
+                          width="16"
+                          height="12"
+                          rx="2"/>
+
+                    <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                </svg>
+
+                <span>Vault</span>
+
+            </button>
+
+            <button
+                type="button"
+                id="navSettings"
+                class="nav-button"
+                data-screen="settings"
+                aria-controls="settingsScreen">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true">
+
+                    <circle cx="12"
+                            cy="12"
+                            r="3"/>
+
+                    <path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>
+
+                </svg>
+
+                <span>Settings</span>
+
+            </button>
+
+        </nav>
+
+
+        <!-- =================================
+             Footer
+        ================================== -->
+
+        <footer class="app-footer">
+
+            <p>
+
+                Password Wall | Offline Edition
+
+            </p>
+
+            <p>
+
+                Development Version 1.0.0
+
+            </p>
+
+            <p class="footer-disclaimer">
+
+                Educational project.
+                Use fictional test passwords only.
+
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- =====================================
+         Application Scripts
+    ====================================== -->
+
+    <script
+        type="module"
+        src="./js/app.js">
+
+    </script>
+
+</body>
+
+</html>

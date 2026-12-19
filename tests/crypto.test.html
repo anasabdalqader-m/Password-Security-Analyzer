@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self';
+                   script-src 'self';
+                   style-src 'self';
+                   connect-src 'none';
+                   object-src 'none';
+                   base-uri 'none';
+                   form-action 'none';">
+
+    <title>Password Wall - Crypto Tests</title>
+
+    <link rel="stylesheet" href="./crypto.test.css">
+</head>
+
+<body>
+
+    <main>
+        <h1>Password Wall</h1>
+
+        <h2>Cryptography Test Suite</h2>
+
+        <p>Local Web Crypto API Tests</p>
+
+        <h3 id="summary">Running tests...</h3>
+
+        <progress id="progress" value="0" max="100">
+        </progress>
+
+        <p id="duration"></p>
+
+        <div id="results"></div>
+    </main>
+
+    <script type="module" src="./crypto.test.js"></script>
+
+</body>
+
+</html>

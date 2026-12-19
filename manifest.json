@@ -1,0 +1,41 @@
+{
+    "id": "./",
+    "name": "Password Wall - Offline Edition",
+    "short_name": "Password Wall",
+    "description": "Offline password analysis, secure generation and encrypted password management.",
+    "version": "1.0.0",
+    "lang": "en",
+    "dir": "ltr",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#0b1120",
+    "theme_color": "#0b1120",
+    "categories": [
+        "security",
+        "utilities",
+        "productivity"
+    ],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "./icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "./icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

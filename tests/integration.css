@@ -1,0 +1,1248 @@
+
+/* ==========================================
+   Password Wall - Offline Edition
+   Integration Testing Styles
+   Stage 13.7.8
+========================================== */
+
+/* ==========================================
+   Design Variables
+========================================== */
+
+:root {
+
+    --background: #0b1120;
+    --card: #111b2e;
+    --border: #492626;
+
+    --primary: #f63b3b;
+
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #eab308;
+
+    --secondary: #334155;
+    --secondary-hover: #475569;
+
+    --track: #263449;
+
+    --radius: 16px;
+
+    color-scheme: dark;
+
+}
+
+/* ==========================================
+   Global Reset
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+}
+
+button {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   Main Container
+========================================== */
+
+.test-container {
+
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0 auto;
+    padding: 32px 24px;
+
+}
+
+/* ==========================================
+   Application Header
+========================================== */
+
+.test-header {
+
+    text-align: center;
+    padding: 24px 12px 32px;
+
+}
+
+.brand-label {
+
+    color: var(--primary);
+
+    font-size: 15px;
+    font-weight: 800;
+
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+
+}
+
+.test-header h1 {
+
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 700;
+
+    line-height: 1.3;
+    margin-bottom: 12px;
+
+}
+
+.subtitle {
+
+    color: var(--muted);
+    font-size: 15px;
+
+}
+
+.version-label {
+
+    display: inline-block;
+
+    margin-top: 16px;
+    padding: 5px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    color: var(--muted);
+    font-size: 12px;
+
+}
+
+/* ==========================================
+   Safety Notice
+========================================== */
+
+.notice-card {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+
+    border-radius: var(--radius);
+
+    padding: 22px;
+    margin-bottom: 20px;
+
+}
+
+.notice-card h2 {
+
+    font-size: 18px;
+    margin-bottom: 12px;
+
+}
+
+.notice-card p {
+
+    color: var(--muted);
+    font-size: 14px;
+
+    margin-bottom: 8px;
+
+}
+
+.environment-status {
+
+    margin-top: 16px;
+    padding: 12px 14px;
+
+    background: var(--background);
+
+    border-radius: 8px;
+
+    color: var(--warning);
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* ==========================================
+   Statistics Grid
+========================================== */
+
+.statistics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+    margin-bottom: 20px;
+
+}
+
+.stat-card {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 20px 14px;
+
+    text-align: center;
+    min-width: 0;
+
+}
+
+.stat-label {
+
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+
+}
+
+.stat-value {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 34px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* ==========================================
+   Status Colors
+========================================== */
+
+.success,
+.status-pass {
+    color: var(--success) !important;
+}
+
+.danger,
+.status-fail {
+    color: var(--danger) !important;
+}
+
+.warning,
+.status-pending,
+.status-running {
+    color: var(--warning) !important;
+}
+
+.status-skipped {
+    color: var(--muted) !important;
+}
+
+/* ==========================================
+   Panels
+========================================== */
+
+.panel {
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 24px;
+    margin-bottom: 20px;
+
+}
+
+.panel h2 {
+
+    font-size: 18px;
+    font-weight: 650;
+
+    margin-bottom: 18px;
+
+}
+
+.panel-heading {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+    margin-bottom: 18px;
+
+}
+
+.panel-heading h2 {
+    margin: 0;
+}
+
+#progressPercentage {
+
+    color: var(--primary);
+
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* ==========================================
+   Progress Bar
+========================================== */
+
+progress {
+
+    display: block;
+
+    width: 100%;
+    height: 12px;
+
+    border: none;
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: var(--track);
+    accent-color: var(--primary);
+
+}
+
+progress::-webkit-progress-bar {
+
+    background: var(--track);
+    border-radius: 20px;
+
+}
+
+progress::-webkit-progress-value {
+
+    background: var(--primary);
+    border-radius: 20px;
+
+    transition: width 180ms ease;
+
+}
+
+progress::-moz-progress-bar {
+    background: var(--primary);
+}
+
+progress.completed::-webkit-progress-value {
+    background: var(--success);
+}
+
+progress.completed::-moz-progress-bar {
+    background: var(--success);
+}
+
+progress.failed::-webkit-progress-value {
+    background: var(--danger);
+}
+
+progress.failed::-moz-progress-bar {
+    background: var(--danger);
+}
+
+.test-summary {
+
+    color: var(--muted);
+    font-size: 14px;
+
+    margin-top: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.test-duration {
+
+    color: var(--muted);
+    font-size: 12px;
+
+    margin-top: 8px;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* ==========================================
+   Execution Methods
+========================================== */
+
+#automatedTestCount,
+#manualTestCount {
+
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+}
+
+/* ==========================================
+   Test Categories
+========================================== */
+
+.category-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.category-row {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    background: var(--background);
+
+    border: 1px solid var(--track);
+    border-radius: 10px;
+
+    padding: 14px 16px;
+
+    font-size: 14px;
+
+}
+
+.category-row > span:first-child {
+
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+}
+
+.category-status {
+
+    color: var(--warning);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    text-align: right;
+    flex-shrink: 0;
+
+}
+
+.category-row.running {
+    border-color: var(--warning);
+}
+
+.category-row.passed {
+    border-color: var(--success);
+}
+
+.category-row.failed {
+    border-color: var(--danger);
+}
+
+/* ==========================================
+   Test Controls
+========================================== */
+
+.button-group {
+
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 12px;
+
+}
+
+.button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        opacity 150ms ease;
+
+}
+
+.primary-button {
+
+    background: var(--primary);
+    color: var(--background);
+
+}
+
+.primary-button:not(:disabled):hover {
+    background: var(--danger);
+}
+
+.secondary-button {
+
+    background: var(--secondary);
+    border-color: var(--track);
+
+}
+
+.secondary-button:not(:disabled):hover {
+    background: var(--secondary-hover);
+}
+
+.button:disabled {
+
+    opacity: 0.45;
+    cursor: not-allowed;
+
+}
+
+.button:focus-visible,
+.back-link:focus-visible {
+
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+
+}
+
+.control-message {
+
+    margin-top: 14px;
+
+    color: var(--muted);
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+#openTestApplication,
+#verifyManualCleanup {
+
+    grid-column: 1 / -1;
+    margin-top: 16px;
+
+}
+
+/* ==========================================
+   Detailed Results
+========================================== */
+
+#resultCount {
+
+    color: var(--muted);
+
+    font-size: 13px;
+    white-space: nowrap;
+
+}
+
+.results-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    max-height: 650px;
+    overflow-y: auto;
+
+    scrollbar-color:
+        var(--secondary)
+        var(--background);
+
+}
+
+.empty-results {
+
+    text-align: center;
+
+    color: var(--muted);
+
+    padding: 40px 16px;
+
+    font-size: 14px;
+
+}
+
+.result-row {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        auto;
+
+    align-items: center;
+
+    gap: 12px;
+
+    background: var(--background);
+
+    border: 1px solid var(--track);
+    border-radius: 10px;
+
+    padding: 14px;
+
+}
+
+.result-info {
+    min-width: 0;
+}
+
+.result-name {
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+.result-category {
+
+    color: var(--muted);
+
+    font-size: 11px;
+    margin-top: 3px;
+
+}
+
+.result-detail {
+
+    color: var(--muted);
+
+    font-size: 12px;
+    margin-top: 6px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.result-status {
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+.result-duration {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+}
+
+.result-row.passed {
+    border-left: 3px solid var(--success);
+}
+
+.result-row.failed {
+    border-left: 3px solid var(--danger);
+}
+
+.result-row.skipped {
+    border-left: 3px solid var(--muted);
+}
+
+/* ==========================================
+   Manual Integration Tests
+========================================== */
+
+.manual-section-title {
+
+    color: var(--text);
+
+    font-size: 18px;
+    font-weight: 650;
+
+    margin-bottom: 18px;
+
+}
+
+.manual-summary {
+
+    background: var(--background);
+
+    border: 1px solid var(--track);
+    border-radius: 10px;
+
+    padding: 14px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+
+}
+
+.manual-notice {
+
+    margin-top: 12px;
+    margin-bottom: 18px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+}
+
+.manual-test-list {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+}
+
+.manual-test-card {
+
+    min-width: 0;
+
+    background: var(--background);
+
+    border: 1px solid var(--track);
+    border-radius: 12px;
+
+    padding: 18px;
+
+}
+
+.manual-test-heading {
+
+    display: flex;
+
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+.manual-test-title {
+
+    min-width: 0;
+
+    color: var(--text);
+
+    font-size: 14px;
+    font-weight: 650;
+
+    overflow-wrap: anywhere;
+
+}
+
+.manual-test-status {
+
+    flex-shrink: 0;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+.manual-test-instructions {
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.manual-test-expected {
+
+    margin-top: 10px;
+
+    padding: 12px;
+
+    background: var(--card);
+
+    border: 1px solid var(--track);
+    border-radius: 8px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+/* ==========================================
+   Manual Test Buttons
+========================================== */
+
+.manual-test-controls {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 16px;
+
+}
+
+.manual-test-controls .button {
+
+    min-width: 0;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    font-size: 13px;
+
+}
+
+.manual-pass-button {
+
+    background: var(--background);
+
+    color: var(--success);
+
+    border-color: var(--success);
+
+}
+
+.manual-pass-button:not(:disabled):hover {
+
+    background: var(--success);
+    color: var(--background);
+
+}
+
+.manual-fail-button {
+
+    background: var(--background);
+
+    color: var(--danger);
+
+    border-color: var(--danger);
+
+}
+
+.manual-fail-button:not(:disabled):hover {
+
+    background: var(--danger);
+    color: var(--background);
+
+}
+
+.manual-test-controls .secondary-button {
+
+    color: var(--muted);
+
+    background: var(--secondary);
+    border-color: var(--track);
+
+}
+
+.manual-test-controls
+.secondary-button:not(:disabled):hover {
+
+    color: var(--text);
+    background: var(--secondary-hover);
+
+}
+
+/* ==========================================
+   Manual Test State Borders
+========================================== */
+
+.manual-test-card:has(.status-pass) {
+
+    border-left: 3px solid var(--success);
+
+}
+
+.manual-test-card:has(.status-fail) {
+
+    border-left: 3px solid var(--danger);
+
+}
+
+.manual-test-card:has(.status-pending) {
+
+    border-left: 3px solid var(--warning);
+
+}
+
+/* ==========================================
+   Manual Cleanup
+========================================== */
+
+#manualCleanupMessage {
+
+    margin-top: 14px;
+
+    padding: 12px 14px;
+
+    background: var(--background);
+
+    border: 1px solid var(--track);
+    border-radius: 8px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+#manualCleanupStatus,
+#manualVerificationStatus {
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+/* ==========================================
+   Final Verification
+========================================== */
+
+.verification-row {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--track);
+
+    font-size: 14px;
+
+}
+
+.verification-row:last-child {
+
+    border-bottom: none;
+    padding-bottom: 0;
+
+}
+
+.verification-row > span {
+
+    color: var(--muted);
+
+    min-width: 0;
+
+}
+
+.verification-row strong {
+
+    color: var(--warning);
+
+    font-size: 13px;
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+#finalStatus {
+    font-weight: 700;
+}
+
+/* ==========================================
+   Footer
+========================================== */
+
+.test-footer {
+
+    padding: 20px 12px 12px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 12px;
+
+}
+
+.test-footer p {
+    margin-bottom: 5px;
+}
+
+.back-link {
+
+    display: inline-block;
+
+    margin-top: 16px;
+
+    color: var(--primary);
+
+    font-size: 13px;
+    text-decoration: none;
+
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   Tablet Layout
+========================================== */
+
+@media (max-width: 768px) {
+
+    .test-container {
+        padding: 20px 16px;
+    }
+
+    .statistics-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .button-group {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+    .primary-button {
+        grid-column: 1 / -1;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .manual-test-card {
+        padding: 16px;
+    }
+
+}
+
+/* ==========================================
+   Mobile Layout
+========================================== */
+
+@media (max-width: 480px) {
+
+    .test-container {
+        padding: 12px;
+    }
+
+    .test-header {
+        padding: 24px 4px;
+    }
+
+    .brand-label {
+
+        font-size: 13px;
+        letter-spacing: 3px;
+
+    }
+
+    .statistics-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 16px 10px;
+    }
+
+    .stat-value {
+        font-size: 28px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .panel,
+    .notice-card {
+
+        padding: 16px;
+        border-radius: 12px;
+
+    }
+
+    .category-row {
+
+        padding: 12px;
+        font-size: 13px;
+
+    }
+
+    .button-group {
+        grid-template-columns: 1fr;
+    }
+
+    .result-row {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto;
+
+        gap: 8px;
+
+    }
+
+    .result-duration {
+
+        grid-column: 1 / -1;
+        text-align: right;
+
+    }
+
+    .verification-row {
+
+        font-size: 13px;
+        gap: 10px;
+
+    }
+
+    .manual-test-card {
+        padding: 12px;
+    }
+
+    .manual-test-heading {
+        gap: 8px;
+    }
+
+    .manual-test-title {
+        font-size: 13px;
+    }
+
+    .manual-test-status {
+        font-size: 11px;
+    }
+
+    .manual-test-controls {
+
+        gap: 8px;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+    }
+
+    .manual-test-controls .button {
+
+        padding: 8px;
+        font-size: 12px;
+
+    }
+
+    .manual-test-instructions,
+    .manual-test-expected {
+
+        font-size: 12px;
+
+    }
+
+}
+
+/* ==========================================
+   Accessibility
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+}

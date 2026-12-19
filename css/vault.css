@@ -1,0 +1,578 @@
+
+/* ==========================================
+   Password Wall - Offline Edition
+   Vault Dashboard & Account Management
+   Search, Copy & Reveal
+========================================== */
+
+#vaultScreen [hidden] {
+    display: none !important;
+}
+
+
+/* Dashboard */
+
+.vault-dashboard {
+    width: 100%;
+    max-width: 760px;
+    margin: 24px auto;
+}
+
+.vault-dashboard-card {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+}
+
+
+/* Dashboard Header */
+
+.vault-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.vault-dashboard-header h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.vault-unlocked-status {
+    margin: 0;
+    color: var(--success);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Statistics */
+
+.vault-statistics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.vault-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-height: 100px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 18px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.vault-stat-card span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.vault-stat-card strong {
+    font-size: 22px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.vault-encryption-value {
+    color: var(--success);
+}
+
+
+/* Buttons */
+
+.vault-secondary-button,
+.vault-danger-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 40px;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.vault-secondary-button {
+    background: var(--secondary);
+}
+
+.vault-secondary-button:hover:not(:disabled) {
+    background: var(--secondary-hover);
+}
+
+.vault-danger-button {
+    background: var(--background);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.vault-danger-button:hover:not(:disabled) {
+    background: var(--danger);
+    color: var(--background);
+}
+
+.vault-dashboard button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.vault-dashboard button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+#vaultAddAccount {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+/* Account Editor */
+
+.vault-editor {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.vault-editor h3 {
+    margin: 0 0 24px;
+    color: var(--text);
+    font-size: 20px;
+}
+
+.vault-account-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.vault-account-form label {
+    display: block;
+    margin: 16px 0 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.vault-account-form label:first-child {
+    margin-top: 0;
+}
+
+.vault-account-form input,
+.vault-account-form textarea {
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--secondary);
+    border-radius: 9px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.vault-account-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.vault-account-form input::placeholder,
+.vault-account-form textarea::placeholder {
+    color: var(--muted);
+}
+
+.vault-account-form input:focus,
+.vault-account-form textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.vault-account-form input:disabled,
+.vault-account-form textarea:disabled {
+    opacity: 0.6;
+}
+
+.vault-field-hint {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.vault-form-actions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.vault-form-actions button {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.vault-editor-message {
+    margin: 16px 0 0;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--danger);
+    border-radius: 9px;
+    color: var(--danger);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Delete Confirmation */
+
+.vault-delete-panel {
+    padding: 24px;
+    margin-bottom: 24px;
+    background: var(--background);
+    border: 1px solid var(--danger);
+    border-radius: 12px;
+}
+
+.vault-delete-panel h3 {
+    margin: 0 0 12px;
+    color: var(--danger);
+    font-size: 18px;
+}
+
+.vault-delete-panel p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.vault-delete-panel .vault-delete-name {
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Search */
+
+.vault-search-container {
+    margin-bottom: 24px;
+}
+
+.vault-search-row {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.vault-search-container input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    background: var(--background);
+    border: 1px solid var(--secondary);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.vault-search-container input::placeholder {
+    color: var(--muted);
+}
+
+.vault-search-container input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.vault-search-container input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.vault-search-info {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#vaultClearSearch {
+    flex-shrink: 0;
+}
+
+
+/* Account List Header */
+
+.vault-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.vault-list-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+
+/* Account Cards */
+
+.vault-account-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.vault-account-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 18px;
+    min-width: 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.vault-account-name {
+    margin: 0;
+    font-size: 17px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.vault-account-username {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.vault-account-category {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 5px 10px;
+    background: var(--secondary);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.vault-account-protected {
+    margin: 0;
+    color: var(--success);
+    font-size: 12px;
+}
+
+
+/* Password Reveal & Copy */
+
+.vault-password-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    margin-top: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.vault-password-display {
+    display: block;
+    min-width: 0;
+    padding: 6px;
+    color: var(--muted);
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    user-select: none;
+}
+
+.vault-password-revealed {
+    color: var(--text);
+    user-select: text;
+}
+
+.vault-password-row button {
+    min-height: 40px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.vault-password-row button[aria-pressed="true"] {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* Account Actions */
+
+.vault-account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px solid var(--border);
+}
+
+.vault-account-actions button {
+    flex: 1;
+}
+
+
+/* Empty State */
+
+.vault-empty-state {
+    padding: 40px 16px;
+    text-align: center;
+    background: var(--background);
+    border: 1px dashed var(--secondary);
+    border-radius: 12px;
+}
+
+.vault-empty-icon {
+    margin-bottom: 16px;
+    font-size: 36px;
+}
+
+.vault-empty-state h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.vault-empty-state p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Status Messages */
+
+.vault-dashboard-message {
+    padding: 14px;
+    margin-bottom: 16px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.vault-message-error {
+    color: var(--danger);
+}
+
+
+/* Footer */
+
+.vault-dashboard-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--success);
+    font-size: 12px;
+}
+
+
+/* Responsive Layout */
+
+@media (max-width: 480px) {
+
+    .vault-dashboard-card {
+        padding: 18px;
+    }
+
+    .vault-dashboard-header {
+        gap: 10px;
+    }
+
+    .vault-dashboard-header h2 {
+        font-size: 20px;
+    }
+
+    .vault-stat-card {
+        padding: 14px;
+        min-height: 90px;
+    }
+
+    .vault-stat-card strong {
+        font-size: 19px;
+    }
+
+    .vault-secondary-button,
+    .vault-danger-button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .vault-editor,
+    .vault-delete-panel {
+        padding: 16px;
+    }
+
+    .vault-form-actions {
+        gap: 8px;
+    }
+
+    .vault-account-card {
+        padding: 14px;
+    }
+
+    .vault-password-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vault-password-display {
+        grid-column: 1 / -1;
+    }
+
+    .vault-password-row button {
+        width: 100%;
+        min-height: 44px;
+    }
+}

@@ -1,0 +1,46 @@
+ .gitignore                  |   49 [32m+[m
+ LICENSE                     |   21 [32m+[m
+ README.md                   |  214 [32m++++[m
+ SECURITY.md                 |   54 [32m+[m
+ css/style.css               | 1766 [32m+++++++++++++++++++++++++++++++++[m
+ css/vault.css               |  578 [32m+++++++++++[m
+ icons/apple-touch-icon.png  |  Bin [31m0[m -> [32m5764[m bytes
+ icons/icon-192.png          |  Bin [31m0[m -> [32m5734[m bytes
+ icons/icon-512.png          |  Bin [31m0[m -> [32m11908[m bytes
+ icons/icon-maskable-512.png |  Bin [31m0[m -> [32m9596[m bytes
+ index.html                  | 1196 [32m+++++++++++++++++++++++[m
+ js/app.js                   |  424 [32m++++++++[m
+ js/core/analyzer.js         |  644 [32m++++++++++++[m
+ js/core/constants.js        |  151 [32m+++[m
+ js/core/generator.js        |  456 [32m+++++++++[m
+ js/pwa/registration.js      |  922 [32m++++++++++++++++++[m
+ js/security/auth.js         |  530 [32m++++++++++[m
+ js/security/crypto.js       |  782 [32m+++++++++++++++[m
+ js/security/session.js      |  726 [32m++++++++++++++[m
+ js/storage/backup.js        |  779 [32m+++++++++++++++[m
+ js/storage/database.js      |  535 [32m++++++++++[m
+ js/storage/history.js       |  419 [32m++++++++[m
+ js/storage/vault.js         | 1068 [32m++++++++++++++++++++[m
+ js/ui/settings.js           |  499 [32m++++++++++[m
+ js/ui/tool.js               | 1363 [32m++++++++++++++++++++++++++[m
+ js/ui/vault.js              | 2270 [32m+++++++++++++++++++++++++++++++++++++++++++[m
+ manifest.json               |   41 [32m+[m
+ service-worker.js           |  676 [32m+++++++++++++[m
+ tests/analyzer.test.html    |  379 [32m++++++++[m
+ tests/auth.test.html        |   57 [32m++[m
+ tests/auth.test.js          | 1083 [32m+++++++++++++++++++++[m
+ tests/crypto.test.css       |   54 [32m+[m
+ tests/crypto.test.html      |   48 [32m+[m
+ tests/crypto.test.js        |  755 [32m++++++++++++++[m
+ tests/database.test.html    |   56 [32m++[m
+ tests/database.test.js      |  949 [32m++++++++++++++++++[m
+ tests/generator.test.html   |  456 [32m+++++++++[m
+ tests/integration-manual.js |  796 [32m+++++++++++++++[m
+ tests/integration.css       | 1248 [32m++++++++++++++++++++++++[m
+ tests/integration.html      |  637 [32m++++++++++++[m
+ tests/integration.js        | 2268 [32m++++++++++++++++++++++++++++++++++++++++++[m
+ tests/session.test.html     |   54 [32m+[m
+ tests/session.test.js       | 1084 [32m+++++++++++++++++++++[m
+ tests/vault.test.html       |   54 [32m+[m
+ tests/vault.test.js         | 1340 [32m+++++++++++++++++++++++++[m
+ 45 files changed, 27481 insertions(+)
